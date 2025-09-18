@@ -25,6 +25,7 @@ func NewServer(l zerolog.Logger, svc *BookService) *Server {
 func (s *Server) InitServer() {
 	r := mux.NewRouter()
 	s.RegisterRoutes(r)
+	s.logger.Info().Msg("init server")
 	http.Handle("/", r)
 	log.Fatal(http.ListenAndServe("localhost:9010", r))
 }
